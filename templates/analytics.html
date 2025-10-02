@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Analytics</h1>
+
+  <h3>Subject-wise Average Marks</h3>
+  <table class="table w-50 mb-4">
+    <thead><tr><th>Subject</th><th>Average</th></tr></thead>
+    <tbody>
+      {% for s, a in subject_pairs %}
+        <tr><td>{{ s }}</td><td>{{ a }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="row">
+    <div class="col-md-7">
+      <h5>Average by Subject (bar)</h5>
+      <canvas id="barChart"></canvas>
+    </div>
+    <div class="col-md-5">
+      <h5>Grade distribution (pie)</h5>
+      <canvas id="pieChart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const subjectsData = {{ subjects|tojson }};
+    const subjectAvgs = {{ subject_avgs|tojson }};
+    const gradeLabels = {{ grades|tojson }};
+    const gradeCounts = {{ grade_counts|tojson }};
+
+    // bar chart
+    const ctxBar = document.getElementById('barChart').getContext('2d');
+    new Chart(ctxBar, {
+      type: 'bar',
+      data: {
+        labels: subjectsData,
+        datasets: [{
+          label: 'Average Marks',
+          data: subjectAvgs
+        }]
+      },
+      options: {
+        scales: {
+          y: { beginAtZero: true, suggestedMax: 100 }
+        }
+      }
+    });
+
+    // pie chart
+        const ctxPie = document.getElementById('pieChart').getContext('2d');
+        new Chart(ctxPie, {
+          type: 'pie',
+          data: {
+            labels: gradeLabels,
+            datasets: [{ data: gradeCounts }]
+          }
+        });
+  </script>
+{% endblock %}

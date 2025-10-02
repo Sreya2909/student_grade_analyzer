@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Upload & Summary</h1>
+
+  <form method="post" enctype="multipart/form-data" class="mb-4">
+    <div class="mb-3">
+      <input class="form-control" type="file" name="file" accept=".csv" required>
+    </div>
+    <button class="btn btn-primary" type="submit">Upload CSV</button>
+  </form>
+
+  {% if data %}
+    <h2>Summary</h2>
+    <table class="table table-bordered w-50">
+      <tbody>
+        <tr><th>Average</th><td>{{ data.overall_avg }}</td></tr>
+        <tr><th>Highest</th><td>{{ data.max_mark }} — {{ data.max_students | join(', ') }}</td></tr>
+        <tr><th>Lowest</th><td>{{ data.min_mark }} — {{ data.min_students | join(', ') }}</td></tr>
+      </tbody>
+    </table>
+
+    <h3>All Records</h3>
+    <table class="table table-striped">
+      <thead><tr><th>Name</th><th>Subject</th><th>Marks</th></tr></thead>
+      <tbody>
+        {% for r in data.records %}
+          <tr><td>{{ r.name }}</td><td>{{ r.subject }}</td><td>{{ r.marks }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="text-muted">No data uploaded yet. Upload a CSV file with columns: <code>Name, Subject, Marks</code>.</p>
+  {% endif %}
+{% endblock %}
